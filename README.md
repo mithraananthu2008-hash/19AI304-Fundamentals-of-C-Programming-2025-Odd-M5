@@ -39,7 +39,59 @@
 ### Step 12: 
   Stop
 # Program:
-# Output:
+#include <stdio.h>
+
+// Call by Value
+void callByValue(int a, int b)
+{
+    int temp;
+
+    temp = a;
+    a = b;
+    b = temp;
+
+    printf("Inside Call by Value: a = %d, b = %d\n", a, b);
+}
+
+// Call by Reference
+void callByReference(int *a, int *b)
+{
+    int temp;
+
+    temp = *a;
+    *a = *b;
+    *b = temp;
+
+    printf("Inside Call by Reference: a = %d, b = %d\n", *a, *b);
+}
+
+int main()
+{
+    int x, y;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &x, &y);
+
+    printf("\nBefore Call by Value: x = %d, y = %d\n", x, y);
+    callByValue(x, y);
+    printf("After Call by Value: x = %d, y = %d\n", x, y);
+
+    printf("\nBefore Call by Reference: x = %d, y = %d\n", x, y);
+    callByReference(&x, &y);
+    printf("After Call by Reference: x = %d, y = %d\n", x, y);
+
+    return 0;
+}
+
+# Output:Enter two numbers: 10 20
+
+Before Call by Value: x = 10, y = 20
+Inside Call by Value: a = 20, b = 10
+After Call by Value: x = 10, y = 20
+
+Before Call by Reference: x = 10, y = 20
+Inside Call by Reference: a = 20, b = 10
+After Call by Reference: x = 20, y = 10
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -77,7 +129,37 @@
 ### Step 10:
   Stop
 # Program:
-# Output:
+#include <stdio.h>
+
+int fibonacci(int n)
+{
+    if (n == 0)
+        return 0;
+    else if (n == 1)
+        return 1;
+    else
+        return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+int main()
+{
+    int n, i;
+
+    printf("Enter the number of terms: ");
+    scanf("%d", &n);
+
+    printf("Fibonacci Series: ");
+
+    for (i = 0; i < n; i++)
+    {
+        printf("%d ", fibonacci(i));
+    }
+
+    return 0;
+}
+
+# Output:Enter the number of terms: 7
+Fibonacci Series: 0 1 1 2 3 5 8
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -119,7 +201,50 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 12:
   Stop
 # Program:
-# Output:
+#include <stdio.h>
+
+void printNumbers(int lower, int upper)
+{
+    if (lower > upper)
+        return;
+
+    printf("%d ", lower);
+
+    printNumbers(lower + 2, upper);
+}
+
+int main()
+{
+    int lower, upper, choice;
+
+    printf("Enter lower limit: ");
+    scanf("%d", &lower);
+
+    printf("Enter upper limit: ");
+    scanf("%d", &upper);
+
+    printf("1. Even Numbers\n2. Odd Numbers\n");
+    printf("Enter your choice: ");
+    scanf("%d", &choice);
+
+    if (choice == 1 && lower % 2 != 0)
+        lower++;
+
+    else if (choice == 2 && lower % 2 == 0)
+        lower++;
+
+    printf("Sequence: ");
+    printNumbers(lower, upper);
+
+    return 0;
+}
+
+# Output:Enter lower limit: 1
+Enter upper limit: 10
+1. Even Numbers
+2. Odd Numbers
+Enter your choice: 1
+Sequence: 2 4 6 8 10
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -161,8 +286,48 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
-# Output:
-# Result: 
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int n, i, sum = 0;
+    int *ptr;
+
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    ptr = (int *)calloc(n, sizeof(int));
+
+    if (ptr == NULL)
+    {
+        printf("Memory allocation failed");
+        return 1;
+    }
+
+    printf("Enter the elements:\n");
+
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", &ptr[i]);
+        sum += ptr[i];
+    }
+
+    printf("Sum = %d", sum);
+
+    free(ptr);
+
+    return 0;
+}
+
+# Output:Enter the number of elements: 5
+Enter the elements:
+10 20 30 40 50
+Sum = 150
+# Result: Enter the number of elements: 5
+Enter the elements:
+10 20 30 40 50
+Sum = 150
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
 
@@ -197,6 +362,42 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
-# Output:
+#include <stdio.h>
+
+void display(int a[], int n)
+{
+    int i;
+
+    printf("Array elements are: ");
+
+    for (i = 0; i < n; i++)
+    {
+        printf("%d ", a[i]);
+    }
+}
+
+int main()
+{
+    int a[100], n, i;
+
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter the elements:\n");
+
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", &a[i]);
+    }
+
+    display(a, n);
+
+    return 0;
+}
+
+# Output:Enter the number of elements: 5
+Enter the elements:
+10 20 30 40 50
+Array elements are: 10 20 30 40 50
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
